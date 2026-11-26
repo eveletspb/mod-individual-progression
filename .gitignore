@@ -47,3 +47,6 @@ local.properties
 .loadpath
 .project
 .cproject
+
+# Local implementation plans
+/docs/

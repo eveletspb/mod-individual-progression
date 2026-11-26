@@ -9,6 +9,47 @@ This module simulates progress through expansions and expansion tiers for indivi
 Use `.ip attune naxx40 <player>` to grant the selected online character or bot the
 Naxxramas 40 attunement. The command is safe to repeat and requires Game Master access.
 
+### Playerbot Manager raid attunements
+
+GM commands for the current in-game raid:
+
+- `.ip attune raid list` reads the attunements of raid members.
+- `.ip attune raid grant <attunement>` grants a selected attunement.
+- `.ip attune raid sync` adds missing attunements from the character who ran the command.
+
+Grant and sync additionally require raid leadership. Only online Playerbots with
+a headless session can receive attunements. This includes altbots and random
+bots. Human clients, selfbots and offline members are skipped. A repeated
+command skips attunements already held, including items kept in the bank.
+The commands add access items and rewarded quest markers. They preserve active
+quests and do not run the normal quest reward routine. Raid entry still applies
+its usual progression, level and inventory requirements.
+
+Supported codes are `onyxia40`, `naxx40`, `serpentshrine`, `tempestkeep`,
+`hyjal` and `blacktemple`. Tempest Keep requires both its key and quest marker.
+
+Each reply is a series of system chat lines in this order:
+
+```text
+PBM_ATTUNE_V1 BEGIN <action> <row-count>
+PBM_ATTUNE_V1 [FAIL <name> <attunement> <reason>]
+PBM_ATTUNE_V1 ROW <name> <comma-separated-codes-or-dash> <member-status>
+PBM_ATTUNE_V1 END <action> <result>
+```
+
+Each member has one row. An optional failure line for each failed attunement
+precedes that member's row. Codes describe the state after the command. A dash
+means an empty set for an online character or unknown for an offline character.
+Member statuses are `source`, `player_skipped`, `offline`, `unchanged`,
+`granted`, `partial` and `failed`. Results are `ok`, `partial`, `no_bots`,
+`no_raid`, `not_leader` and `unknown_attunement`. A command rejected by the
+raid handler has zero rows. Game Master permission and argument syntax are
+also enforced by the command parser.
+
+When statically linked alongside a compatible mod-multibot-bridge, both
+transports use the same raid attunement handler. The handler also checks GM
+access for requests from the addon protocol.
+
 Each tier is designed to simulate the experience of being within that tier and expansion, within the limitations of the WotLK client. This means Vanilla content is like it was during Vanilla WoW.
 
 The goal of the module is to focus on the journey of the player. All catch-up mechanics have been removed. There is no goal to rush to end-game or find a "fresh" server, because each new character is a fresh experience.

@@ -2,7 +2,10 @@
 #include "ScriptMgr.h"
 #include "Tokenize.h"
 #include "IndividualProgression.h"
+#include "IndividualProgressionRaidAttunements.h"
 #include "naxxramas_40.h"
+
+#include <string_view>
 
 using namespace Acore::ChatCommands;
 
@@ -13,6 +16,11 @@ public:
 
     ChatCommandTable GetCommands() const override
     {
+        static ChatCommandTable attuneTable =
+        {
+            { "raid", HandleRaidAttunementCommand, SEC_GAMEMASTER, Console::No },
+            { "", HandleAttuneIndividualProgressionCommand, SEC_GAMEMASTER, Console::Yes },
+        };
         static ChatCommandTable ipTable =
         {
             { "get",    HandleGetIndividualProgressionCommand,    SEC_GAMEMASTER,    Console::Yes },
@@ -21,7 +29,7 @@ public:
             { "setbot", HandleSetBotIndividualProgressionCommand, SEC_GAMEMASTER,    Console::Yes },
             { "setrep", HandleSetRepIndividualProgressionCommand, SEC_GAMEMASTER,    Console::Yes },
             { "pvp",    HandlePVPIndividualProgressionCommand,    SEC_GAMEMASTER,    Console::Yes },
-            { "attune", HandleAttuneIndividualProgressionCommand, SEC_GAMEMASTER,    Console::Yes },
+            { "attune", attuneTable },
         };
 
         static ChatCommandTable commandTable =
@@ -400,6 +408,27 @@ public:
             }
         }
 
+        return false;
+    }
+
+    static bool HandleRaidAttunementCommand(ChatHandler* handler, std::string action, Optional<std::string> code)
+    {
+        auto const emit = [handler](std::initializer_list<std::string_view> fields)
+        {
+            std::string line = "PBM_ATTUNE_V1";
+            for (std::string_view field : fields)
+            {
+                line += ' ';
+                line += field;
+            }
+            handler->SendSysMessage(line);
+        };
+
+        if (IndividualProgressionRaidAttunements::Execute(handler->GetSession()->GetPlayer(),
+            action, code ? std::string_view(*code) : std::string_view{}, emit))
+            return true;
+
+        handler->SendSysMessage("Usage: .ip attune raid list | grant <attunement> | sync");
         return false;
     }
 
