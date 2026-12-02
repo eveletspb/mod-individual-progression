@@ -21,12 +21,12 @@
 #include "CreatureScript.h"
 #include "InstanceMapScript.h"
 #include "InstanceScript.h"
+#include "Map.h"
 #include "PassiveAI.h"
 #include "Player.h"
-#include "naxxramas.h"
 #include "ScriptMgr.h"
-#include "Map.h"
 #include "WorldSession.h"
+#include "naxxramas.h"
 
 BossBoundaryData const boundaries =
 {
@@ -50,6 +50,7 @@ BossBoundaryData const boundaries =
     /* Construct Quarter */
     { BOSS_PATCHWERK, new CircleBoundary(Position(3204.0f, -3241.4f), 240.0f) },
     { BOSS_PATCHWERK, new CircleBoundary(Position(3130.8576f, -3210.36f), Position(3085.37f, -3219.85f), true) }, // entrance slime circle blocker
+    { BOSS_PATCHWERK, new ZRangeBoundary(288.0f, 300.0f) }, // keep combat on the patrol floor
     { BOSS_GROBBULUS, new CircleBoundary(Position(3204.0f, -3241.4f), 240.0f) },
     { BOSS_GROBBULUS, new RectangleBoundary(3295.0f, 3340.0f, -3254.2f, -3230.18f, true) }, // entrance door blocker
     { BOSS_GLUTH,     new CircleBoundary(Position(3293.0f, -3142.0f), 80.0) },

@@ -318,16 +318,17 @@ public:
                 for (auto const& i : PlayerList)
                 {
                     Player* player = i.GetSource();
-                    if (player->IsAlive() &&
-                        player->GetPositionX() <= POS_X_NORTH &&
+                    if (!player->IsAlive() || player->IsGameMaster())
+                        continue;
+
+                    if (player->GetPositionX() <= POS_X_NORTH &&
                         player->GetPositionX() >= POS_X_SOUTH &&
                         player->GetPositionY() <= POS_Y_GATE &&
                         player->GetPositionY() >= POS_Y_EAST)
                         {
                             checklife = true;
                         }
-                    else if (player->IsAlive() &&
-                             player->GetPositionX() <= POS_X_NORTH &&
+                    else if (player->GetPositionX() <= POS_X_NORTH &&
                              player->GetPositionX() >= POS_X_SOUTH &&
                              player->GetPositionY() >= POS_Y_GATE &&
                              player->GetPositionY() <= POS_Y_WEST)

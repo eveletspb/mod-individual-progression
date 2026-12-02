@@ -16,9 +16,9 @@
  */
 
 #include "CreatureScript.h"
+#include "IndividualProgression.h"
 #include "ScriptedCreature.h"
 #include "naxxramas.h"
-#include "IndividualProgression.h"
 
 enum Yells
 {
@@ -92,6 +92,11 @@ public:
             events.ScheduleEvent(EVENT_HATEFUL_STRIKE, 1200ms);
             events.ScheduleEvent(EVENT_BERSERK, 7min);
             events.ScheduleEvent(EVENT_HEALTH_CHECK, 1s);
+        }
+
+        bool CanAIAttack(Unit const* target) const override
+        {
+            return IsInBoundary(target);
         }
 
         void UpdateAI(uint32 diff) override
