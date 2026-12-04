@@ -4,14 +4,26 @@
 
 This module simulates progress through expansions and expansion tiers for individual players.
 
-## GM command
+Each tier is designed to simulate the experience of being within that tier and expansion, within the limitations of the WotLK client. This means Vanilla content is like it was during Vanilla WoW.
+
+The goal of the module is to focus on the journey of the player. All catch-up mechanics have been removed. There is no goal to rush to end-game or find a "fresh" server, because each new character is a fresh experience.
+
+Note that this module either requires many players working together, or adjustments for smaller raid size to allow individual groups to progress. This module works well together with Playerbots and NPCbots.
+
+Lower-level content added in later expansions that is not "catch-up" content has NOT been removed. This includes Draenei and Blood Elf starting zones, Inscription and Jewelcrafting skills, new quests and hubs added to the Vanilla world in TBC, and so on. I feel this content does not negatively impact the player journey like "catch-up" content. Some of this content can optionally be phased until the appropriate patch in which it was introduced for those who prefer an even more authentic Vanilla world - see the optional SQL files for more details.
+
+## How this fork differs
+
+This fork adds GM commands for managing raid attunements for Playerbots.
+
+### Naxxramas 40 attunement for one character
 
 Use `.ip attune naxx40 <player>` to grant the selected online character or bot the
 Naxxramas 40 attunement. The command is safe to repeat and requires Game Master access.
 
 ### Playerbot Manager raid attunements
 
-GM commands for the current in-game raid:
+Use these GM commands in your current in-game raid.
 
 - `.ip attune raid list` reads the attunements of raid members.
 - `.ip attune raid grant <attunement>` grants a selected attunement.
@@ -49,14 +61,6 @@ also enforced by the command parser.
 When statically linked alongside a compatible mod-multibot-bridge, both
 transports use the same raid attunement handler. The handler also checks GM
 access for requests from the addon protocol.
-
-Each tier is designed to simulate the experience of being within that tier and expansion, within the limitations of the WotLK client. This means Vanilla content is like it was during Vanilla WoW.
-
-The goal of the module is to focus on the journey of the player. All catch-up mechanics have been removed. There is no goal to rush to end-game or find a "fresh" server, because each new character is a fresh experience.
-
-Note that this module either requires many players working together, or adjustments for smaller raid size to allow individual groups to progress. This module works well together with Playerbots and NPCbots.
-
-Lower-level content added in later expansions that is not "catch-up" content has NOT been removed. This includes Draenei and Blood Elf starting zones, Inscription and Jewelcrafting skills, new quests and hubs added to the Vanilla world in TBC, and so on. I feel this content does not negatively impact the player journey like "catch-up" content. Some of this content can optionally be phased until the appropriate patch in which it was introduced for those who prefer an even more authentic Vanilla world - see the optional SQL files for more details.
 
 ## Some Included Features
 * NPCs and Game Objects are aware of individual player progress, visible depending on player progression
